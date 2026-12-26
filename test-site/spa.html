@@ -1,0 +1,5 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Каналы</title><style>body{font:16px sans-serif;margin:24px}figure{margin:12px 0}</style>
+<button id="one">Канал 1</button> <button id="two">Канал 2</button> <button id="more">Новая запись</button><h2 id="name"></h2><div id="list"></div><h3>Общий плеер</h3><audio id="shared" controls></audio> <button id="next">Следующая</button>
+<script>let n=10,s=20;const show=(c,f)=>{name1.textContent="Канал "+c;list.innerHTML="";f.forEach(add)},name1=document.getElementById("name"),list=document.getElementById("list");
+function add(u){const a=document.createElement("audio");a.controls=true;a.src="/audio/"+u+".wav";list.append(a)}
+one.onclick=()=>show(1,["ru-2","ru-3"]);two.onclick=()=>show(2,["kk-2"]);more.onclick=()=>add("ru-"+n++);next.onclick=()=>{shared.src="/audio/ru-"+s+++".wav"};one.click()</script>

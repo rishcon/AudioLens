@@ -1,0 +1,11 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>&lt;img src=x onerror=alert(1)&gt;</title>
+<h1 id="chan">&lt;script&gt;window.pwned=1&lt;/script&gt;</h1><div id="l"></div>
+<script>
+// A page that tries to break the extension: markup in names, broken addresses, foreign messages, resource probing.
+const evil = '<img src=x onerror="window.pwned=1;document.title=1">';
+for (const [i, u] of ['/audio/ru-1.wav', 'javascript:window.pwned=1', 'chrome://settings', 'chrome-extension://x/y.wav', '/audio/ru-2.wav'].entries()) {
+  const d = document.createElement('div'), a = document.createElement('audio'), p = document.createElement('p');
+  p.textContent = evil + i; a.preload = 'none'; a.src = u; a.title = i ? evil + i : ''; a.dataset.channel = evil; a.dataset.recordingId = '__proto__'; d.append(p, a); l.append(d);
+}
+for (const type of ['found', 'state', 'clearSession', 'command']) { new BroadcastChannel('audiolens-session').postMessage({ type, items: [{ url: 'https://evil.example/x.wav' }] }); window.postMessage({ type, to: 'host' }, '*'); }
+</script></html>

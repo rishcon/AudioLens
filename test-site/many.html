@@ -1,0 +1,2 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Много записей</title><style>body{font:16px sans-serif;margin:24px}figure{margin:12px 0}</style>
+<div id="l"></div><script>l.innerHTML=[..."x".repeat(120)].map((_,i)=>`<a data-channel="Канал ${i%4+1}" data-recording-id="M-${i}" href="/audio/mixed-${i%31}.wav?n=${i}">Запись ${i}</a><br>`).join("")</script>

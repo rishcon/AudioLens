@@ -1,0 +1,2 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Живой звук</title><style>body{font:16px sans-serif;margin:24px}figure{margin:12px 0}</style>
+<button id="play">Включить</button> <button id="both">Включить две сразу</button><script>const go=async(...f)=>{const c=new AudioContext;for(const u of f){const s=c.createBufferSource();s.buffer=await c.decodeAudioData(await (await fetch("/audio/"+u+".wav")).arrayBuffer());s.connect(c.destination);s.start()}};play.onclick=()=>go("ru-0");both.onclick=()=>go("ru-1","kk-1")</script>

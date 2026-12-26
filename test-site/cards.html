@@ -1,0 +1,16 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Архив записей</title>
+<style>body{font:15px sans-serif;margin:24px;background:#14161a;color:#e8e8ea}nav{display:flex;gap:8px;margin-bottom:16px}nav button{padding:8px 14px;border:0;border-radius:8px;background:#23262d;color:inherit}nav .active{background:#3a5bd9}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.card{background:#1d2026;border-radius:10px;padding:12px;display:grid;gap:8px}.sub{color:#999;font-size:13px}.bar{display:flex;gap:8px;align-items:center}.wave{flex:1;height:22px;background:repeating-linear-gradient(90deg,#4a5162 0 2px,transparent 2px 5px)}</style>
+<nav id="tabs"><button class="active">Канал 14</button><button>Канал 27</button></nav><button id="new">Новая запись</button><p></p><div id="list"></div>
+<script>
+const data = { 'Канал 14': [['23.10 15:16:42', 'ru-1'], ['23.10 15:12:05', 'kk-1'], ['23.10 14:58:31', 'mixed-1'], ['23.10 14:40:10', 'ru-2']], 'Канал 27': [['23.10 15:01:00', 'kk-2'], ['23.10 13:20:44', 'mixed-2']] };
+let open = 'Канал 14';
+function card([time, file]) {
+  const e = document.createElement('div'); e.className = 'card';
+  e.innerHTML = `<div class="when">${time}</div><div class="sub">0:12 · 380 КБ</div><div class="bar"><button class="play">▶</button><div class="wave"></div><a download href="/audio/${file}.wav">⤓</a></div><audio preload="metadata" src="/audio/${file}.wav"></audio>`;
+  const a = e.querySelector('audio'); e.querySelector('.play').onclick = () => (a.paused ? a.play() : a.pause()); return e;
+}
+function show() { document.querySelector('#list').replaceChildren(...data[open].map(card)); for (const b of document.querySelectorAll('#tabs button')) b.className = b.textContent === open ? 'active' : ''; }
+document.querySelector('#tabs').onclick = (e) => { if (e.target.tagName === 'BUTTON') { open = e.target.textContent; show(); } };
+document.querySelector('#new').onclick = () => { const c = ['23.10 15:20:00', 'ru-3']; data[open].unshift(c); document.querySelector('#list').prepend(card(c)); };
+show();
+</script></html>
