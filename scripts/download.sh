@@ -13,11 +13,12 @@ repo $H/KRASR/kazakh-russian-asr-whisper-small-full-ft/resolve/6d7a5755fbef5fefb
 repo $H/BauyrjanQ/whisper-small-kk/resolve/3fbab92f21eec0065389d046c473cc962df6fc18 bauyrjan $FT pytorch_model.bin
 repo https://raw.githubusercontent.com/snakers4/silero-vad/master vad LICENSE src/silero_vad/data/silero_vad.onnx
 P=punct
-get $H/1-800-BAD-CODE/punct_cap_seg_47_language/resolve/1b9d51fc7989ebc61e844d407d9dadd08ff4ba28/punct_cap_seg_47lang.onnx $P/p47/model.onnx &
-get $H/1-800-BAD-CODE/punct_cap_seg_47_language/resolve/1b9d51fc7989ebc61e844d407d9dadd08ff4ba28/spe_unigram_64k_lowercase_47lang.model $P/p47/spe.model &
+get $H/1-800-BAD-CODE/xlm-roberta_punctuation_fullstop_truecase/resolve/d1769a597ce8dfaa070d436bc67d4ee761f58884/model.onnx $P/xlm/model.onnx &
+get $H/1-800-BAD-CODE/xlm-roberta_punctuation_fullstop_truecase/resolve/d1769a597ce8dfaa070d436bc67d4ee761f58884/sp.model $P/xlm/sp.model &
 get $H/onnx-community/pyannote-segmentation-3.0/resolve/733a93b6473d019a773298e08cefa686894b1854/onnx/model.onnx $P/seg/model.onnx &
 get $H/onnx-community/wespeaker-voxceleb-resnet34-LM/resolve/6a61a1833ff2583aabeba044f5c8221f00b67ceb/onnx/model.onnx $P/emb/model.onnx &
 get $H/datasets/diarizers-community/simsamu/resolve/main/data/train-00000-of-00001.parquet diar/simsamu.parquet &
+for l in rus kaz; do get https://downloads.tatoeba.org/exports/per_language/$l/${l}_sentences.tsv.bz2 $P/tat/$l.bz2 & done # measure_punctuation.py
 F=$H/datasets/google/fleurs/resolve/main/data
 for l in ru:ru_ru kk:kk_kz; do
   get $F/${l#*:}/test.tsv fleurs/${l%:*}.tsv &

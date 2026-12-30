@@ -39,8 +39,8 @@ async function sha256(path) {
 
 // Helpers applied after recognition.
 const extras = [
-  { id: 'punctuation', name: 'Знаки препинания (47 языков, int8)', license: 'Apache-2.0', source: 'https://huggingface.co/1-800-BAD-CODE/punct_cap_seg_47_language',
-    from: { 'model.int8.onnx': `${DL}/punct/p47/model.int8.onnx`, 'vocab.json': `${DL}/punct/p47/vocab.json` } },
+  { id: 'punctuation', name: 'Знаки препинания (XLM-RoBERTa, русский и казахский, int8)', license: 'Apache-2.0', source: 'https://huggingface.co/1-800-BAD-CODE/xlm-roberta_punctuation_fullstop_truecase',
+    from: { 'model.int8.onnx': `${DL}/punct/xlm/trim/model.int8.onnx`, 'vocab.json': `${DL}/punct/xlm/trim/vocab.json` } },
   { id: 'speakers', name: 'Разделение говорящих (pyannote 3.0, WeSpeaker)', license: 'MIT, CC-BY-4.0', source: 'https://huggingface.co/onnx-community/pyannote-segmentation-3.0, https://huggingface.co/onnx-community/wespeaker-voxceleb-resnet34-LM',
     from: { 'segmentation.onnx': `${DL}/punct/seg/model.onnx`, 'voice.onnx': `${DL}/punct/emb/model.onnx` } },
 ];

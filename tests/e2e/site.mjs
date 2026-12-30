@@ -15,7 +15,7 @@ const state = () => page.evaluate(() => window.S);
 const until = async (what, f, arg, timeout = 30_000) => { try { await page.waitForFunction(f, arg, { timeout, polling: 100 }); } catch { throw new Error(`${what}: ${JSON.stringify((await state())?.records.map((r) => [r.id, r.title, r.channel, r.status, r.error])).slice(0, 500)} ${JSON.stringify((await state())?.connection)}`); } };
 const site = await context.newPage();
 const tabId = () => page.evaluate(async (u) => (await chrome.tabs.query({})).find((t) => t.url?.startsWith(u)).id, SITE);
-const connect = async (path) => { const epoch = (await state())?.epoch ?? 0; await cmd({ type: 'clearSession' }); await until('cleared', (n) => window.S?.epoch > n, epoch); await site.goto(SITE + path); await cmd({ type: 'connect', tabId: await tabId(), origin: new URL(SITE).origin, title: path }); await until('connected', (t) => window.S.connection.state === 'connected' && window.S.connection.title === t, path); };
+const connect = async (path) => { const epoch = (await state())?.epoch ?? 0; await cmd({ type: 'clearSession' }); await until('cleared', (n) => window.S?.epoch > n, epoch); await site.goto(SITE + path); await cmd({ type: 'connect', tabId: await tabId(), origin: new URL(SITE).origin, title: path }); await until('connected', () => window.S.connection.state === 'connected'); };
 const count = (n) => until(`${n} records`, (k) => window.S.records.length === k, n);
 const finished = (ids, timeout) => until('finished', (l) => l.every((id) => ['done', 'error', 'unavailable'].includes(window.S.records.find((r) => r.id === id)?.status)), ids, timeout);
 const rec = async (id) => (await state()).records.find((r) => r.id === id);

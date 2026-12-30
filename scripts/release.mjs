@@ -30,17 +30,24 @@ await writeFile(join(app, 'models/models.json'), JSON.stringify(models, null, 1)
 
 // Instructions
 const pages = {
+  'about.md': 'Описание AudioLens.html',
   'install.md': 'Установка.html', 'operator.md': 'Инструкция оператора.html', 'administrator.md': 'Инструкция администратора.html',
   'limitations.md': 'Дополнительно/Известные ограничения.html', 'security.md': 'Дополнительно/Проверка безопасности.html',
   'adapters.md': 'Дополнительно/Адаптеры сайтов.html', 'models.md': 'Дополнительно/Сравнение моделей.html', 'LICENSES.md': 'Дополнительно/Лицензии.html',
 };
 const style = `body{font:16px/1.55 "Segoe UI",sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#1c1c1e;background:#fff}h1{font-size:30px;line-height:1.2}h2{margin-top:36px}
 a{color:#0062cc}table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border-bottom:1px solid #d1d1d6;padding:8px 12px 8px 0;text-align:left;vertical-align:top}
-code{font-family:Consolas,monospace;font-size:.92em;background:#f2f2f7;padding:1px 5px;border-radius:4px}pre{background:#f2f2f7;padding:14px;border-radius:8px;overflow:auto}pre code{padding:0}li{margin:4px 0}`;
+code{font-family:Consolas,monospace;font-size:.92em;background:#f2f2f7;padding:1px 5px;border-radius:4px}pre{background:#f2f2f7;padding:14px;border-radius:8px;overflow:auto}pre code{padding:0}li{margin:4px 0}
+figure{margin:24px 0}img{max-width:100%;max-height:640px;border:1px solid #d1d1d6;border-radius:10px}figcaption{color:#6e6e73;font-size:14px;margin-top:8px}`;
 for (const [md, name] of Object.entries(pages)) {
   const text = await readFile(md === 'LICENSES.md' ? md : `docs/${md}`, 'utf8');
   const up = name.includes('/') ? '../' : '';
-  const body = marked.parse(text).replace(/href="(?!https?:)([^"#]+)"/g, (_, href) => {
+  let html = marked.parse(text);
+  for (const [tag, src, alt, title] of html.matchAll(/<p><img src="([^"]+)" alt="([^"]+)" title="([^"]+)"><\/p>/g)) {
+    const data = (await readFile(`docs/${src}`)).toString('base64');
+    html = html.replace(tag, `<figure><img alt="${alt}" src="data:image/png;base64,${data}"><figcaption>${title}</figcaption></figure>`);
+  }
+  const body = html.replace(/<thead>\s*<tr>\s*(<th><\/th>\s*)+<\/tr>\s*<\/thead>/g, '').replace(/href="(?!https?:)([^"#]+)"/g, (_, href) => {
     const to = pages[href.split('/').at(-1)];
     if (!to) throw new Error(`${md}: link to ${href}, which is not in the package`);
     return `href="${up}${encodeURI(to)}"`;
